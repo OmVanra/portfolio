@@ -1,917 +1,374 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Om Vanra — Data Analyst Portfolio</title>
-  <meta name="description" content="Portfolio of Om Vanra, an aspiring data analyst using SQL, Python, Excel and Power BI to turn raw data into actionable insights.">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Om Vanra — Data Analyst portfolio featuring projects in SQL, Python, Power BI, data cleaning and business intelligence.">
+  <meta property="og:title" content="Om Vanra | Data Analyst">
+  <meta property="og:description" content="Turning data into clear, useful business insights with SQL, Python and Power BI.">
+  <meta property="og:type" content="website">
+  <title>Om Vanra | Data Analyst Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          fontFamily: { inter: ['Space Grotesk', 'sans-serif'] },
-          colors: {
-            dark: { 900: '#0a0a0f', 800: '#12121a', 700: '#1a1a2e', 600: '#22223a' },
-            accent: { DEFAULT: '#6366f1', light: '#818cf8', dark: '#4f46e5' },
-            cyan: { DEFAULT: '#22d3ee', dark: '#06b6d4' }
-          }
-        }
-      }
-    }
-  </script>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      max-width: 100%;
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020; --surface: #111a2d; --surface-2: #16223a;
+      --text: #f4f7ff; --muted: #9aa8c1; --line: rgba(176,197,235,.14);
+      --accent: #8da5ff; --mint: #61e2cf; --shadow: 0 24px 70px rgba(0,0,0,.24);
+      --radius: 22px; --max: 1120px;
     }
-
-    html,
+    body.light {
+      color-scheme: light;
+      --bg: #f4f7fc; --surface: #fff; --surface-2: #edf2fb;
+      --text: #152039; --muted: #59677f; --line: rgba(34,51,84,.13);
+      --accent: #526bd5; --mint: #087f79; --shadow: 0 20px 55px rgba(35,55,90,.09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body {
-      overflow-x: hidden;
-      width: 100%;
-      font-family: "Space Grotesk", sans-serif;
-      scroll-behavior: smooth;
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Manrope", sans-serif; line-height: 1.7;
+      transition: background .25s ease, color .25s ease;
     }
-
-    body {
-      background: #0a0a0f;
-      transition: 0.3s ease;
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse at 12% 0%, rgba(92,119,255,.17), transparent 34rem),
+                  radial-gradient(ellipse at 95% 35%, rgba(54,208,188,.10), transparent 30rem);
     }
-
-    .gradient-text { 
-      background: linear-gradient(135deg, #6366f1, #22d3ee); 
-      -webkit-background-clip: text; 
-      -webkit-text-fill-color: transparent; 
-      background-clip: text; 
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .mono, .eyebrow, .tag { font-family: "DM Mono", monospace; }
+    .eyebrow { color: var(--mint); font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; }
+    .muted { color: var(--muted); }
+    .gradient { background: linear-gradient(110deg, var(--accent), var(--mint)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line);
     }
-
-    .glass { 
-      background: rgba(255,255,255,0.03); 
-      backdrop-filter: blur(12px); 
-      border: 1px solid rgba(255,255,255,0.08); 
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: 1.3rem; font-weight: 800; letter-spacing: -.07em; }
+    .brand span { color: var(--mint); }
+    .nav-links { display: flex; align-items: center; gap: 27px; font-size: .88rem; color: var(--muted); }
+    .nav-links a:hover, .socials a:hover { color: var(--mint); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn, .menu-btn {
+      border: 1px solid var(--line); color: var(--text); background: var(--surface);
+      width: 42px; height: 42px; border-radius: 13px; cursor: pointer;
     }
-
-    .glow { box-shadow: 0 0 30px rgba(99,102,241,0.15); }
-
-    .card-hover { 
-      transition: all 0.4s cubic-bezier(0.4,0,0.2,1); 
+    .menu-btn { display: none; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 12px 19px; border-radius: 13px; font-weight: 700; font-size: .9rem;
+      border: 1px solid var(--line); transition: transform .2s, box-shadow .2s, border-color .2s;
     }
-
-    .card-hover:hover { 
-      transform: translateY(-8px); 
-      box-shadow: 0 20px 40px rgba(99,102,241,0.2); 
-      border-color: rgba(99,102,241,0.3); 
+    .btn:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .btn-primary { color: #0b1020; border: 0; background: linear-gradient(110deg, #a9baff, #6de4d3); box-shadow: 0 12px 30px rgba(105,153,235,.2); }
+    .btn-primary:hover { box-shadow: 0 16px 36px rgba(105,153,235,.3); }
+    .btn-quiet { background: var(--surface); color: var(--text); }
+    .hero { min-height: 680px; display: grid; align-items: center; padding: 92px 0 86px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 64px; }
+    .availability { display: inline-flex; align-items: center; gap: 10px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: .8rem; margin-bottom: 26px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 5px rgba(74,222,128,.12); }
+    h1 { font-size: clamp(3.1rem, 7vw, 5.7rem); line-height: 1.04; letter-spacing: -.075em; margin: 0 0 22px; }
+    .hero-role { color: var(--mint); font: 500 .85rem "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 20px; }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: 1.08rem; line-height: 1.9; margin: 0 0 30px; }
+    .hero-copy strong { color: var(--text); }
+    .hero-buttons, .socials { display: flex; flex-wrap: wrap; gap: 12px; }
+    .socials { margin-top: 27px; gap: 20px; color: var(--muted); }
+    .socials a { font-size: 1.18rem; transition: color .2s; }
+    .visual {
+      position: relative; padding: 25px; border: 1px solid var(--line); border-radius: 28px;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--surface-2) 94%, transparent), var(--surface));
+      box-shadow: var(--shadow); transform: rotate(1.5deg);
     }
-
-    .skill-chip { 
-      transition: all 0.3s ease; 
+    .visual-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+    .visual-title { font-weight: 800; }
+    .visual-sub { color: var(--muted); font: .68rem "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
+    .live-pill { color: var(--mint); background: rgba(97,226,207,.1); border: 1px solid rgba(97,226,207,.2); border-radius: 99px; padding: 5px 9px; font-size: .7rem; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 16px; }
+    .stat { padding: 14px 12px; background: rgba(125,150,200,.08); border: 1px solid var(--line); border-radius: 14px; }
+    .stat b { display: block; font-size: 1.35rem; letter-spacing: -.06em; }
+    .stat span { color: var(--muted); font: .62rem "DM Mono", monospace; text-transform: uppercase; }
+    .chart { height: 174px; display: flex; align-items: end; gap: 11px; padding: 18px 14px 12px; border: 1px solid var(--line); border-radius: 16px; background: repeating-linear-gradient(to top, transparent 0 39px, var(--line) 40px 41px); }
+    .bar { flex: 1; min-width: 8px; border-radius: 7px 7px 2px 2px; background: linear-gradient(to top, #6579df, #9db0ff); }
+    .bar:nth-child(even) { background: linear-gradient(to top, #159c9a, #73e4d4); }
+    .chart-labels { display: flex; justify-content: space-between; padding: 8px 5px 0; color: var(--muted); font: .58rem "DM Mono", monospace; }
+    .visual-note { margin-top: 17px; padding: 12px 14px; background: rgba(97,226,207,.07); border: 1px solid rgba(97,226,207,.15); border-radius: 13px; color: var(--muted); font-size: .77rem; }
+    .visual-note strong { color: var(--text); }
+    section { padding: 92px 0; }
+    .section-head { margin-bottom: 35px; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.065em; line-height: 1.15; margin: 8px 0 0; }
+    .section-intro { max-width: 650px; color: var(--muted); margin: 13px 0 0; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 50px; align-items: start; }
+    .about-copy p { color: var(--muted); margin: 0 0 17px; }
+    .info-card, .skill-card, .project-card, .credential-card {
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow);
     }
-
-    .skill-chip:hover { 
-      transform: scale(1.05); 
-      background: rgba(99,102,241,0.15); 
-      border-color: rgba(99,102,241,0.5); 
+    .info-card { padding: 25px; }
+    .info-row { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .88rem; }
+    .info-row:last-child { border: 0; }
+    .info-row span:first-child { color: var(--muted); }
+    .info-row span:last-child { text-align: right; font-weight: 700; }
+    .skills-section { background: color-mix(in srgb, var(--surface) 48%, transparent); border-block: 1px solid var(--line); }
+    .skills-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+    .skill-card { padding: 22px; box-shadow: none; transition: transform .2s, border-color .2s; }
+    .skill-card:hover, .project-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+    .skill-icon { color: var(--mint); font-size: 1.35rem; margin-bottom: 13px; }
+    .skill-card h3 { margin: 0 0 5px; font-size: 1rem; }
+    .skill-card p { color: var(--muted); font-size: .78rem; margin: 0; }
+    .projects-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; align-items: stretch; }
+    .project-card { overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, border-color .2s; }
+    .project-art { min-height: 148px; display: grid; place-items: center; position: relative; overflow: hidden; background: linear-gradient(135deg, rgba(101,121,223,.19), rgba(97,226,207,.1)); }
+    .project-art::after { content: ""; position: absolute; width: 180px; height: 180px; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; box-shadow: 0 0 0 24px rgba(255,255,255,.025), 0 0 0 48px rgba(255,255,255,.02); }
+    .project-art i { font-size: 2.5rem; color: var(--mint); z-index: 1; }
+    .project-body { padding: 23px; display: flex; flex-direction: column; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 13px; }
+    .tag { font-size: .64rem; color: var(--mint); background: rgba(97,226,207,.08); border: 1px solid rgba(97,226,207,.17); padding: 5px 8px; border-radius: 99px; }
+    .project-card h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 12px; }
+    .project-card p { color: var(--muted); font-size: .83rem; margin: 0 0 14px; }
+    .project-card ul { color: var(--muted); font-size: .79rem; padding-left: 17px; margin: 0 0 22px; }
+    .project-card li { margin: 0 0 8px; }
+    .project-link { margin-top: auto; display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-weight: 800; font-size: .83rem; }
+    .project-link:hover { color: var(--mint); }
+    .credentials { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .credential-card { padding: 22px; display: flex; gap: 16px; }
+    .credential-icon { flex: 0 0 42px; width: 42px; height: 42px; display: grid; place-items: center; color: var(--mint); background: rgba(97,226,207,.1); border-radius: 13px; }
+    .credential-card h3 { font-size: .96rem; margin: 0 0 5px; }
+    .credential-card p { margin: 0; color: var(--muted); font-size: .8rem; }
+    .contact-section { background: color-mix(in srgb, var(--surface) 48%, transparent); border-block: 1px solid var(--line); }
+    .contact-panel { display: flex; justify-content: space-between; align-items: center; gap: 28px; padding: 35px; border: 1px solid var(--line); border-radius: 25px; background: var(--surface); box-shadow: var(--shadow); }
+    .contact-panel p { color: var(--muted); margin: 10px 0 0; }
+    footer { padding: 27px 0; color: var(--muted); font-size: .78rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-links { display: flex; gap: 17px; }
+    :focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .visual { max-width: 540px; transform: none; }
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
     }
-
-    .hero-grid { 
-      background-image: radial-gradient(rgba(99,102,241,0.08) 1px, transparent 1px); 
-      background-size: 40px 40px; 
+    @media (max-width: 680px) {
+      .container { width: min(100% - 32px, var(--max)); }
+      .nav { min-height: 68px; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 16px; right: 16px; padding: 18px; flex-direction: column; align-items: stretch; gap: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: inline-grid; place-items: center; }
+      .nav-actions .resume-nav { display: none; }
+      .hero { min-height: auto; padding: 82px 0 65px; }
+      section { padding: 68px 0; }
+      .about-grid, .projects-grid, .credentials { grid-template-columns: 1fr; }
+      .stats { gap: 7px; }
+      .stat { padding: 12px 8px; }
+      .stat b { font-size: 1.15rem; }
+      .contact-panel { align-items: flex-start; flex-direction: column; padding: 25px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
     }
-
-    .fade-in { 
-      opacity: 0; 
-      transform: translateY(30px); 
-      transition: all 0.7s ease; 
-    }
-
-    .fade-in.visible { 
-      opacity: 1; 
-      transform: translateY(0); 
-    }
-
-    .pulse-dot { animation: pulse 2s infinite; }
-
-    @keyframes pulse { 
-      0%, 100% { opacity: 1; } 
-      50% { opacity: 0.4; } 
-    }
-
-    .btn-primary { 
-      background: linear-gradient(135deg, #6366f1, #4f46e5); 
-      transition: all 0.3s ease; 
-    }
-
-    .btn-primary:hover { 
-      box-shadow: 0 8px 25px rgba(99,102,241,0.4); 
-      transform: translateY(-2px); 
-    }
-
-    .input-field:focus { 
-      border-color: #6366f1; 
-      box-shadow: 0 0 0 3px rgba(99,102,241,0.15); 
-    }
-
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #0a0a0f; }
-    ::-webkit-scrollbar-thumb { background: #6366f1; border-radius: 20px; }
-
-    body.light-mode {
-      background: #f3f4f6;
-      color: #111827;
-    }
-
-    body.light-mode .glass {
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-    }
-
-    body.light-mode .text-white {
-      color: #111827 !important;
-    }
-
-    body.light-mode .text-gray-400,
-    body.light-mode .text-gray-500 {
-      color: #4b5563 !important;
-    }
-
-    body.light-mode .bg-dark-800\/50 {
-      background: #ffffff !important;
-    }
-
-    body.light-mode nav {
-      background: rgba(255, 255, 255, 0.8);
-    }
-
-    body.light-mode footer {
-      border-color: #d1d5db !important;
-    }
-
-    body.light-mode input,
-    body.light-mode textarea {
-      background: #ffffff !important;
-      color: #111827 !important;
-      border-color: #d1d5db !important;
-    }
-
-    /* 2026 visual refresh */
-    :root { --ink: #edf2ff; --muted: #9aa8c2; --line: rgba(180, 203, 247, .13); --aqua: #56e0d2; --violet: #8098ff; }
-    body { background: #080d19; color: var(--muted); font-family: "Space Grotesk", sans-serif; }
-    body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: radial-gradient(circle at 10% 0%, rgba(85, 110, 255, .23), transparent 30rem), radial-gradient(circle at 93% 37%, rgba(35, 218, 196, .13), transparent 28rem), #080d19; }
-    body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5; background-image: linear-gradient(rgba(149, 171, 222, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(149, 171, 222, .035) 1px, transparent 1px); background-size: 54px 54px; mask-image: linear-gradient(to bottom, #000, transparent 75%); }
-    .gradient-text { background: linear-gradient(115deg, #a7b8ff, #55e0d2); -webkit-background-clip: text; background-clip: text; }
-    .glass { background: rgba(18, 28, 50, .64); border-color: var(--line); box-shadow: 0 16px 48px rgba(0, 0, 0, .12); backdrop-filter: blur(18px); }
-    .hero-grid {
-      background-image:
-        linear-gradient(rgba(149, 171, 222, .075) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(149, 171, 222, .075) 1px, transparent 1px);
-      background-position: center;
-      background-size: 48px 48px;
-    }
-    .hero-grid::before { content: ""; position: absolute; width: 56rem; height: 56rem; right: -30rem; top: 50%; transform: translateY(-50%); border-radius: 50%; border: 1px solid rgba(132, 157, 255, .09); box-shadow: 0 0 0 5rem rgba(132, 157, 255, .025), 0 0 0 10rem rgba(132, 157, 255, .018); }
-    #navbar .max-w-6xl { max-width: 1180px; }
-    #navbar.glass { background: rgba(8, 13, 25, .75); border-bottom: 1px solid var(--line); }
-    #navbar a:not(.gradient-text) { color: #aebbd0; }
-    #navbar a:not(.gradient-text):hover { color: #fff; }
-    .btn-primary { background: linear-gradient(115deg, #8299ff, #6678e8); box-shadow: 0 12px 32px rgba(83, 105, 232, .3); }
-    .btn-primary:hover { box-shadow: 0 18px 40px rgba(83, 105, 232, .42); }
-    .pulse-dot { box-shadow: 0 0 0 5px rgba(74, 226, 153, .1); }
-    .card-hover:hover { transform: translateY(-8px); border-color: rgba(128, 152, 255, .5); box-shadow: 0 24px 48px rgba(0, 0, 0, .28); }
-    .skill-chip:hover { transform: translateY(-5px); border-color: rgba(128, 152, 255, .45); background: rgba(101, 125, 240, .1); }
-    section { position: relative; }
-    section.py-24 { padding-top: 7rem; padding-bottom: 7rem; }
-    #skills, #contact { background: rgba(14, 22, 40, .68) !important; border-block: 1px solid rgba(255,255,255,.055); }
-    .max-w-6xl { max-width: 1120px; }
-    h1, h2, h3 { letter-spacing: -.035em; }
-    .project-icon { position: relative; overflow: hidden; }
-    .project-icon::after { content: ""; position: absolute; inset: auto -1rem -1rem auto; width: 8rem; height: 8rem; border-radius: 50%; background: currentColor; opacity: .08; filter: blur(12px); }
-    .metric-strip { border-block: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.025); }
-    .metric-item + .metric-item { border-left: 1px solid var(--line); }
-    .metric-number { font-size: 1.9rem; line-height: 1; font-weight: 800; color: #fff; letter-spacing: -.06em; }
-    .metric-label { font-size: .66rem; text-transform: uppercase; letter-spacing: .13em; color: #75839c; font-weight: 600; }
-    .mini-dashboard { width: min(100%, 440px); position: relative; padding: 1.4rem; border-radius: 1.5rem; background: linear-gradient(145deg, rgba(30, 47, 85, .9), rgba(10, 17, 32, .93)); border: 1px solid rgba(168, 190, 247, .16); box-shadow: 0 28px 80px rgba(0,0,0,.32); }
-    .mini-dashboard .chart-grid { height: 150px; display: flex; align-items: end; gap: .55rem; padding: 1rem .3rem .45rem; border-radius: 1rem; background: repeating-linear-gradient(to top, transparent 0 36px, rgba(161, 184, 232, .09) 37px 38px); }
-    .mini-dashboard .bar { width: 100%; border-radius: .35rem .35rem .08rem .08rem; background: linear-gradient(to top, #536ae1, #75a3ff); box-shadow: 0 2px 14px rgba(111,143,255,.3); }
-    .mini-dashboard .bar:nth-child(2n) { background: linear-gradient(to top, #21aeb4, #68ebd6); }
-    .mini-dashboard .tag { font-size: .62rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8091b2; }
-    .mini-dashboard::after { content: "SQL · Python · Power BI"; position: absolute; left: -2rem; bottom: -1.4rem; border: 1px solid var(--line); background: rgba(15, 23, 42, .9); border-radius: .85rem; padding: .7rem .9rem; color: #d7e0f9; font: 500 .6rem "DM Mono", monospace; letter-spacing: .08em; box-shadow: 0 12px 32px rgba(0,0,0,.2); }
-    .contact-link:hover { border-color: rgba(128, 152, 255, .5) !important; }
-    footer { border-color: var(--line) !important; }
-    body.light-mode { background: #eef2fa; color: #475569; }
-    body.light-mode::before { background: radial-gradient(circle at 10% 0%, rgba(115, 136, 255, .18), transparent 30rem), #eef2fa; }
-    body.light-mode .glass, body.light-mode .mini-dashboard { background: rgba(255,255,255,.75); border-color: rgba(51,65,85,.12); box-shadow: 0 16px 36px rgba(25, 44, 80, .08); }
-    body.light-mode #skills, body.light-mode #contact { background: rgba(226,232,240,.66) !important; }
-    body.light-mode .metric-strip { background: rgba(255,255,255,.55); }
-    body.light-mode .mini-dashboard::after { background: #fff; color: #475569; }
-    body.light-mode .text-white, body.light-mode h1, body.light-mode h2, body.light-mode h3 { color: #111827 !important; }
-    body.light-mode #navbar.glass { background: rgba(255,255,255,.78); }
-    @media (min-width: 1024px) { .hero-content { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 3rem; } }
-    @media (max-width: 1023px) { .mini-dashboard { margin-top: 4rem; } }
-    @media (max-width: 767px) { section.py-24 { padding-top: 5rem; padding-bottom: 5rem; } .metric-item + .metric-item { border-left: 0; border-top: 1px solid var(--line); } .mini-dashboard::after { left: 1rem; } }
-
-    /* Motion system */
-    @keyframes hero-enter {
-      from { opacity: 0; transform: translateY(22px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes dashboard-enter {
-      from { opacity: 0; transform: translateY(28px) scale(.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes dashboard-float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-    @keyframes scan {
-      from { transform: translateY(-145%); }
-      to { transform: translateY(440%); }
-    }
-    @keyframes bar-grow {
-      from { transform: scaleY(.1); opacity: 0; }
-      to { transform: scaleY(1); opacity: 1; }
-    }
-    @keyframes card-rise {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes halo-pulse {
-      0%, 100% { opacity: .3; transform: scale(.96); }
-      50% { opacity: .8; transform: scale(1.04); }
-    }
-    .hero-content > .max-w-3xl > * { opacity: 0; animation: hero-enter .72s cubic-bezier(.2,.75,.25,1) forwards; }
-    .hero-content > .max-w-3xl > *:nth-child(1) { animation-delay: .08s; }
-    .hero-content > .max-w-3xl > *:nth-child(2) { animation-delay: .17s; }
-    .hero-content > .max-w-3xl > *:nth-child(3) { animation-delay: .26s; }
-    .hero-content > .max-w-3xl > *:nth-child(4) { animation-delay: .35s; }
-    .hero-content > .max-w-3xl > *:nth-child(5) { animation-delay: .44s; }
-    .hero-content > .max-w-3xl > *:nth-child(6) { animation-delay: .53s; }
-    .mini-dashboard { isolation: isolate; animation: dashboard-enter .9s .35s cubic-bezier(.2,.75,.25,1) both, dashboard-float 6.5s 1.3s ease-in-out infinite; }
-    .mini-dashboard::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to bottom, transparent 0%, rgba(103, 232, 220, .08) 45%, transparent 100%); height: 30%; animation: scan 5.5s 1.5s ease-in-out infinite; }
-    .mini-dashboard .bar { transform-origin: bottom; animation: bar-grow .8s cubic-bezier(.2,.8,.2,1) both; }
-    .mini-dashboard .bar:nth-child(1) { animation-delay: .9s; }
-    .mini-dashboard .bar:nth-child(2) { animation-delay: 1s; }
-    .mini-dashboard .bar:nth-child(3) { animation-delay: 1.1s; }
-    .mini-dashboard .bar:nth-child(4) { animation-delay: 1.2s; }
-    .mini-dashboard .bar:nth-child(5) { animation-delay: 1.3s; }
-    .mini-dashboard .bar:nth-child(6) { animation-delay: 1.4s; }
-    .hero-grid > .absolute { animation: halo-pulse 8s ease-in-out infinite; }
-    .hero-grid > .absolute:last-of-type { animation-delay: -4s; }
-    .fade-in.visible .skill-chip, .fade-in.visible .card-hover { opacity: 0; animation: card-rise .58s cubic-bezier(.2,.75,.25,1) forwards; }
-    .fade-in.visible .skill-chip:nth-child(2), .fade-in.visible .card-hover:nth-child(2) { animation-delay: .08s; }
-    .fade-in.visible .skill-chip:nth-child(3), .fade-in.visible .card-hover:nth-child(3) { animation-delay: .16s; }
-    .fade-in.visible .skill-chip:nth-child(4) { animation-delay: .24s; }
-    .fade-in.visible .skill-chip:nth-child(5) { animation-delay: .32s; }
-    .fade-in.visible .skill-chip:nth-child(6) { animation-delay: .4s; }
-    .fade-in.visible .skill-chip:nth-child(7) { animation-delay: .48s; }
-    .fade-in.visible .skill-chip:nth-child(8) { animation-delay: .56s; }
-    .card-hover .project-icon i { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
-    .card-hover:hover .project-icon i { transform: scale(1.16) rotate(-6deg); }
-    .btn-primary i { transition: transform .25s ease; }
-    .btn-primary:hover i { transform: translateX(4px); }
     @media (prefers-reduced-motion: reduce) {
-      .hero-content > .max-w-3xl > *, .mini-dashboard, .mini-dashboard .bar, .hero-grid > .absolute, .fade-in.visible .skill-chip, .fade-in.visible .card-hover { animation: none !important; opacity: 1; transform: none; }
-      .mini-dashboard::before { display: none; }
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
-
-    /* Pointer interactions — desktop only */
-    .cursor-dot, .cursor-ring { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 100; border-radius: 999px; opacity: 0; transform: translate(-50%, -50%); transition: opacity .2s ease, width .22s ease, height .22s ease, border-color .22s ease, background .22s ease; }
-    .cursor-dot { width: 7px; height: 7px; background: #78eadb; box-shadow: 0 0 16px rgba(90, 231, 215, .85); }
-    .cursor-ring { width: 34px; height: 34px; border: 1px solid rgba(142, 168, 255, .75); transition: opacity .2s ease, width .22s ease, height .22s ease, border-color .22s ease, background .22s ease, transform .12s ease; }
-    .cursor-ready .cursor-dot, .cursor-ready .cursor-ring { opacity: 1; }
-    .cursor-hover .cursor-dot { width: 10px; height: 10px; background: #fff; }
-    .cursor-hover .cursor-ring { width: 48px; height: 48px; border-color: rgba(91, 227, 214, .9); background: rgba(91, 227, 214, .08); }
-    .interactive-glow { position: relative; overflow: hidden; }
-    .interactive-glow::before { content: ""; position: absolute; width: 260px; height: 260px; left: var(--pointer-x, 50%); top: var(--pointer-y, 50%); z-index: 0; pointer-events: none; opacity: 0; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(111, 143, 255, .18), transparent 68%); transition: opacity .35s ease; }
-    .interactive-glow:hover::before { opacity: 1; }
-    .interactive-glow > * { position: relative; z-index: 1; }
-    .magnetic { transition: transform .22s cubic-bezier(.2,.75,.25,1), box-shadow .22s ease; }
-    body.cursor-ready, body.cursor-ready a, body.cursor-ready button { cursor: none !important; }
-    @media (prefers-reduced-motion: reduce) { .cursor-dot, .cursor-ring { display: none !important; } }
-    .hero-role { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; max-width: 46rem; color: #b6c3de; font: 500 clamp(.75rem, 1.8vw, .92rem)/1.6 "DM Mono", monospace; letter-spacing: .035em; text-transform: uppercase; }
-    .hero-role .role-label { color: #f0f4ff; padding: .38rem .65rem; border: 1px solid rgba(125, 154, 255, .32); border-radius: 999px; background: rgba(111, 139, 255, .12); }
-    .hero-role .role-divider { width: 4px; height: 4px; border-radius: 50%; background: #59e4d6; box-shadow: 0 0 10px rgba(89,228,214,.8); }
-    .hero-description { max-width: 41rem; color: #8f9fba; font-size: clamp(1rem, 2vw, 1.13rem); line-height: 1.8; font-weight: 500; }
-    .hero-description strong { color: #dce6ff; font-weight: 600; }
   </style>
 </head>
-<body class="text-gray-300">
-  <span class="cursor-dot" aria-hidden="true"></span>
-  <span class="cursor-ring" aria-hidden="true"></span>
-
-  <!-- ============ NAVBAR ============ -->
-  <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-      <a href="#home" class="text-2xl font-black gradient-text">OM.</a>
-      <div class="hidden md:flex items-center gap-8 font-medium">
-        <a href="#about" class="hover:text-white transition">About</a>
-        <a href="#skills" class="hover:text-white transition">Skills</a>
-        <a href="#projects" class="hover:text-white transition">Projects</a>
-        <a href="#contact" class="hover:text-white transition">Contact</a>
-        <a href="./OM_VANRA_RESUME.pdf" download="OM_VANRA_RESUME.pdf" target="_blank" class="px-4 py-2 rounded-xl text-sm glass font-semibold hover:border-indigo-500/50 hover:text-indigo-300 transition flex items-center gap-2">
-          <i class="fas fa-file-pdf text-red-400"></i> Resume
-        </a>
-        <button id="themeToggle" class="w-10 h-10 rounded-xl glass flex items-center justify-center">
-          <i class="fas fa-moon"></i>
-        </button>
-      </div>
-      <div class="flex items-center gap-3 md:hidden">
-        <button id="themeToggleMobile" class="w-10 h-10 rounded-xl glass flex items-center justify-center">
-          <i class="fas fa-moon"></i>
-        </button>
-        <button id="menuBtn" class="text-2xl text-white"><i class="fas fa-bars"></i></button>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Om Vanra home">OM<span>.</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+        <a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-quiet resume-nav" href="OM_VANRA_RESUME.pdf" download><i class="fa-regular fa-file-pdf"></i> Resume</a>
+        <button class="icon-btn" id="themeToggle" aria-label="Switch color theme" title="Switch theme"><i class="fa-regular fa-sun"></i></button>
+        <button class="menu-btn" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><i class="fa-solid fa-bars"></i></button>
       </div>
     </div>
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="hidden md:hidden glass mx-4 rounded-xl p-5 text-center space-y-4">
-      <a href="#about" class="block">About</a>
-      <a href="#skills" class="block">Skills</a>
-      <a href="#projects" class="block">Projects</a>
-      <a href="#contact" class="block">Contact</a>
-      <a href="./OM_VANRA_RESUME.pdf" download="OM_VANRA_RESUME.pdf" target="_blank" class="block text-indigo-400 font-semibold py-2">
-        <i class="fas fa-file-pdf text-red-400 mr-2"></i>Download Resume
-      </a>
-    </div>
-  </nav>
+  </header>
 
-  <!-- ============ HERO ============ -->
-  <section id="home" class="min-h-screen flex items-center hero-grid relative">
-    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-1/4 right-1/4 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl"></div>
-    <div class="max-w-6xl mx-auto px-6 py-32 relative z-10 hero-content">
-      <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm mb-8">
-          <span class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></span>
-          <span class="text-gray-400">Open to Data Analyst Opportunities</span>
-        </div>
-        <h1 class="text-4xl sm:text-5xl md:text-7xl font-black leading-tight text-white mb-6">
-          Hi, I'm <span class="gradient-text">Om Vanra</span>
-        </h1>
-        <p class="hero-role mb-6">
-          <span class="role-label">Aspiring Data Analyst</span><span class="role-divider" aria-hidden="true"></span><span>SQL</span><span class="role-divider" aria-hidden="true"></span><span>Python</span><span class="role-divider" aria-hidden="true"></span><span>Excel</span><span class="role-divider" aria-hidden="true"></span><span>Power BI</span>
-        </p>
-        <p class="hero-description mb-10">
-          Passionate about turning complex raw data into <strong>actionable insights.</strong> Skilled in SQL querying, data cleaning, statistical analysis, and building interactive visualization dashboards.
-        </p>
-        <div class="flex flex-wrap gap-4 mb-10">
-          <a href="#projects" class="btn-primary px-8 py-3 rounded-xl text-white font-semibold flex items-center gap-2">
-            <span>View Projects</span>
-            <i class="fas fa-arrow-right text-sm"></i>
-          </a>
-          <a href="./OM_VANRA_RESUME.pdf" download="OM_VANRA_RESUME.pdf" target="_blank" class="px-8 py-3 rounded-xl glass font-semibold hover:border-indigo-500/50 hover:text-white transition flex items-center gap-2">
-            <i class="fas fa-file-pdf text-red-400"></i>
-            <span>Download Resume</span>
-          </a>
-        </div>
-        <div class="flex gap-4">
-          <a href="https://github.com/OmVanra" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="w-12 h-12 rounded-xl glass flex items-center justify-center hover:text-indigo-400 hover:border-indigo-500/50 transition">
-            <i class="fab fa-github text-xl"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/om-vanra-033b14291/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="w-12 h-12 rounded-xl glass flex items-center justify-center hover:text-indigo-400 hover:border-indigo-500/50 transition">
-            <i class="fab fa-linkedin-in text-xl"></i>
-          </a>
-          <a href="mailto:vanraom56@gmail.com" aria-label="Email" class="w-12 h-12 rounded-xl glass flex items-center justify-center hover:text-indigo-400 hover:border-indigo-500/50 transition">
-            <i class="fas fa-envelope text-xl"></i>
-          </a>
-        </div>
-      </div>
-      <aside class="mini-dashboard" aria-label="Illustrative data dashboard">
-        <div class="flex items-start justify-between mb-6">
-          <div>
-            <p class="tag">Insight dashboard</p>
-            <p class="text-white font-bold text-sm mt-1">Growth overview</p>
-          </div>
-          <span class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-emerald-400/10 text-emerald-300"><i class="fas fa-arrow-trend-up mr-1"></i>24.8%</span>
-        </div>
-        <div class="grid grid-cols-3 gap-2 mb-5">
-          <div class="rounded-xl border border-white/5 bg-white/[.035] p-3"><p class="tag">Records</p><p class="text-white font-extrabold text-lg mt-1">100K<span class="text-cyan-300">+</span></p></div>
-          <div class="rounded-xl border border-white/5 bg-white/[.035] p-3"><p class="tag">Sources</p><p class="text-white font-extrabold text-lg mt-1">08</p></div>
-          <div class="rounded-xl border border-white/5 bg-white/[.035] p-3"><p class="tag">Tools</p><p class="text-white font-extrabold text-lg mt-1">04</p></div>
-        </div>
-        <div class="rounded-2xl border border-white/[.07] bg-slate-950/35 p-4">
-          <div class="flex justify-between items-center mb-2"><p class="text-xs text-gray-300 font-semibold">Business performance</p><span class="tag">6 months</span></div>
-          <div class="chart-grid"><span class="bar h-[35%]"></span><span class="bar h-[52%]"></span><span class="bar h-[47%]"></span><span class="bar h-[72%]"></span><span class="bar h-[64%]"></span><span class="bar h-[100%]"></span></div>
-          <div class="flex justify-between text-[9px] text-gray-600 mt-2"><span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span></div>
-        </div>
-        <div class="mt-5 flex items-center gap-3 rounded-xl border border-cyan-300/10 bg-cyan-300/[.05] p-3">
-          <span class="w-9 h-9 rounded-lg bg-cyan-300/10 text-cyan-300 flex items-center justify-center"><i class="fas fa-lightbulb"></i></span>
-          <p class="text-xs text-gray-300 leading-5"><strong class="text-white">Key signal:</strong> repeat buyers are a high-potential segment.</p>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <section class="metric-strip">
-    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3">
-      <div class="metric-item py-7 md:px-8"><p class="metric-label">Datasets explored</p><p class="metric-number mt-2">100K<span class="text-cyan-300">+</span></p></div>
-      <div class="metric-item py-7 md:px-8"><p class="metric-label">Featured projects</p><p class="metric-number mt-2">03</p></div>
-      <div class="metric-item py-7 md:px-8"><p class="metric-label">Core analytics tools</p><p class="metric-number mt-2">04</p></div>
-    </div>
-  </section>
-
-  <!-- ============ ABOUT ============ -->
-  <section id="about" class="py-24">
-    <div class="max-w-6xl mx-auto px-6 fade-in">
-      <p class="text-indigo-400 font-semibold uppercase text-sm mb-2">About Me</p>
-      <h2 class="text-4xl font-bold text-white mb-12">Who I Am</h2>
-      <div class="grid md:grid-cols-2 gap-12">
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
         <div>
-          <p class="text-gray-400 leading-relaxed mb-6">
-            I'm an aspiring Data Analyst who loves exploring datasets to find hidden trends, patterns, and insights that can drive better business decisions.
-          </p>
-          <p class="text-gray-400 leading-relaxed mb-6">
-            My core toolkit includes SQL for database querying, Python and Pandas for data manipulation, and Power BI/Excel for building impactful dashboards.
-          </p>
-          <p class="text-gray-400 leading-relaxed">
-            I am continuously sharpening my analytical skills through hands-on projects and real-world data problem solving.
-          </p>
+          <div class="availability"><span class="dot"></span> Open to Data Analyst Opportunities</div>
+          <p class="eyebrow">Hello, I'm</p>
+          <h1>Om <span class="gradient">Vanra.</span></h1>
+          <div class="hero-role">Data Analyst &nbsp;·&nbsp; SQL &nbsp;·&nbsp; Python &nbsp;·&nbsp; Power BI</div>
+          <p class="hero-copy">I turn raw data into <strong>clear, actionable business insights.</strong> My work spans data cleaning, exploratory analysis, SQL querying, data modelling and interactive dashboard development.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#projects">Explore my work <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="btn btn-quiet" href="OM_VANRA_RESUME.pdf" download><i class="fa-solid fa-download"></i> Download CV</a>
+          </div>
+          <div class="socials" aria-label="Social links">
+            <a href="https://github.com/OmVanra" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/om-vanra-033b14291/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="mailto:vanraom56@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+          </div>
         </div>
-        <div class="glass rounded-2xl p-8">
-          <div class="space-y-4 text-sm">
-            <div class="flex justify-between border-b border-gray-800 pb-3">
-              <span class="text-gray-500">Name</span>
-              <span class="text-white">Om Vanra</span>
-            </div>
-            <div class="flex justify-between border-b border-gray-800 pb-3">
-              <span class="text-gray-500">Role</span>
-              <span class="text-indigo-400">Aspiring Data Analyst</span>
-            </div>
-            <div class="flex justify-between border-b border-gray-800 pb-3">
-              <span class="text-gray-500">Core Stack</span>
-              <span class="text-white">SQL, Python, Excel, Power BI</span>
-            </div>
-            <div class="flex justify-between border-b border-gray-800 pb-3">
-              <span class="text-gray-500">Location</span>
-              <span class="text-white">Ahmedabad, Gujarat</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-gray-500">Status</span>
-              <span class="text-green-400">Open to Work</span>
-            </div>
+        <aside class="visual" aria-label="Decorative analytics dashboard illustration">
+          <div class="visual-top">
+            <div><div class="visual-sub">Analytics snapshot</div><div class="visual-title">From data to decisions</div></div>
+            <span class="live-pill"><i class="fa-solid fa-circle"></i> ANALYTICS</span>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>100K<span class="gradient">+</span></b><span>Orders analysed</span></div>
+            <div class="stat"><b>3</b><span>Projects</span></div>
+            <div class="stat"><b>4</b><span>Core tools</span></div>
+          </div>
+          <div class="chart" aria-hidden="true">
+            <span class="bar" style="height:35%"></span><span class="bar" style="height:54%"></span>
+            <span class="bar" style="height:45%"></span><span class="bar" style="height:72%"></span>
+            <span class="bar" style="height:62%"></span><span class="bar" style="height:88%"></span>
+            <span class="bar" style="height:100%"></span>
+          </div>
+          <div class="chart-labels"><span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span><span>JUL</span></div>
+          <div class="visual-note"><strong><i class="fa-regular fa-lightbulb"></i> Analytical mindset</strong> &nbsp; Finding patterns, explaining performance and supporting better decisions.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">A little about me</div><h2>Curious about data.<br><span class="gradient">Focused on impact.</span></h2></div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>I'm a Data Analyst with a foundation in Python, SQL, Power BI and data visualization. I enjoy exploring datasets to uncover trends, understand customer behaviour and translate analysis into useful business insights.</p>
+            <p>Through hands-on projects, I've worked on data cleaning and feature engineering, SQL analysis with joins and CTEs, data modelling, DAX measures and interactive dashboards.</p>
+            <p>I'm continuously strengthening my analytical and problem-solving skills through practical projects and learning.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-row"><span>Name</span><span>Om Vanra</span></div>
+            <div class="info-row"><span>Focus</span><span>Data Analytics</span></div>
+            <div class="info-row"><span>Location</span><span>Ahmedabad, Gujarat</span></div>
+            <div class="info-row"><span>Education</span><span>B.E. — Computer Engineering & Applications</span></div>
+            <div class="info-row"><span>Availability</span><span style="color:var(--mint)">Open to opportunities</span></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ SKILLS ============ -->
-  <section id="skills" class="py-24 bg-dark-800/50">
-    <div class="max-w-6xl mx-auto px-6 fade-in">
-      <p class="text-indigo-400 font-semibold uppercase text-sm mb-2">Skills</p>
-      <h2 class="text-4xl font-bold text-white mb-12">Analytical Tools & Technologies</h2>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-        <div class="skill-chip glass rounded-2xl p-8 text-center">
-          <i class="fas fa-database text-4xl text-blue-400 mb-4"></i>
-          <h3 class="text-white font-semibold">SQL</h3>
-        </div>
-        <div class="skill-chip glass rounded-2xl p-8 text-center">
-          <i class="fab fa-python text-4xl text-yellow-400 mb-4"></i>
-          <h3 class="text-white font-semibold">Python</h3>
-        </div>
-        <div class="skill-chip glass rounded-2xl p-8 text-center">
-          <i class="fas fa-file-excel text-4xl text-green-400 mb-4"></i>
-          <h3 class="text-white font-semibold">Advanced Excel</h3>
-        </div>
-        <div class="skill-chip glass rounded-2xl p-8 text-center">
-          <i class="fas fa-chart-bar text-4xl text-amber-400 mb-4"></i>
-          <h3 class="text-white font-semibold">Power BI</h3>
-        </div>
-        <div class="skill-chip glass rounded-2xl p-8 text-center">
-          <i class="fas fa-table text-4xl text-indigo-400 mb-4"></i>
-          <h3 class="text-white font-semibold">Pandas & NumPy</h3>
-        </div>
-        <div class="skill-chip glass rounded-2xl p-8 text-center">
-          <i class="fas fa-chart-pie text-4xl text-cyan-400 mb-4"></i>
-          <h3 class="text-white font-semibold">Data Visualization</h3>
-        </div>
-        <div class="skill-chip glass rounded-2xl p-8 text-center">
-          <i class="fas fa-broom text-4xl text-pink-400 mb-4"></i>
-          <h3 class="text-white font-semibold">Data Cleaning</h3>
-        </div>
-        <div class="skill-chip glass rounded-2xl p-8 text-center">
-          <i class="fab fa-github text-4xl text-gray-300 mb-4"></i>
-          <h3 class="text-white font-semibold">GitHub</h3>
+    <section class="skills-section" id="skills">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">What I work with</div><h2>Tools & <span class="gradient">skills.</span></h2><p class="section-intro">A practical toolkit for preparing, analysing and communicating data.</p></div>
+        <div class="skills-grid">
+          <article class="skill-card"><div class="skill-icon"><i class="fa-solid fa-database"></i></div><h3>SQL</h3><p>Querying, joins, CTEs and analytical queries</p></article>
+          <article class="skill-card"><div class="skill-icon"><i class="fa-brands fa-python"></i></div><h3>Python</h3><p>Pandas, NumPy and exploratory analysis</p></article>
+          <article class="skill-card"><div class="skill-icon"><i class="fa-solid fa-chart-column"></i></div><h3>Power BI</h3><p>Dashboards, data modelling and DAX</p></article>
+          <article class="skill-card"><div class="skill-icon"><i class="fa-regular fa-file-excel"></i></div><h3>MS Excel</h3><p>Spreadsheet analysis and reporting</p></article>
+          <article class="skill-card"><div class="skill-icon"><i class="fa-solid fa-chart-pie"></i></div><h3>Visualization</h3><p>Matplotlib and Seaborn</p></article>
+          <article class="skill-card"><div class="skill-icon"><i class="fa-solid fa-broom"></i></div><h3>Data preparation</h3><p>Cleaning, transformation and feature engineering</p></article>
+          <article class="skill-card"><div class="skill-icon"><i class="fa-solid fa-diagram-project"></i></div><h3>Data modelling</h3><p>Relational models and star schema</p></article>
+          <article class="skill-card"><div class="skill-icon"><i class="fa-brands fa-github"></i></div><h3>GitHub</h3><p>Project documentation and version control</p></article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ PROJECTS ============ -->
-  <section id="projects" class="py-24">
-    <div class="max-w-6xl mx-auto px-6 fade-in">
-      <p class="text-indigo-400 font-semibold uppercase text-sm mb-2">Portfolio</p>
-      <h2 class="text-4xl font-bold text-white mb-12">Featured Projects</h2>
-      <div class="grid md:grid-cols-3 gap-8">
-        
-        <!-- PROJECT 1: Customer Behavior Data Analysis -->
-        <div class="card-hover glass rounded-2xl overflow-hidden flex flex-col justify-between">
-          <div>
-            <div class="project-icon h-40 bg-gradient-to-br from-green-600/20 to-lime-600/20 flex items-center justify-center">
-              <i class="fas fa-users text-5xl text-green-400"></i>
-            </div>
-            <div class="p-6">
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-green-500/10 text-green-400 border border-green-500/20 mb-3 inline-block">
-                Python • SQL • Power BI
-              </span>
-              <h3 class="text-white font-bold text-xl mb-4">Customer Behavior Data Analysis</h3>
-              
-              <ul class="space-y-3 text-xs sm:text-sm text-gray-400 mb-6">
-                <li class="flex items-start gap-2.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-green-400 mt-2 flex-shrink-0"></span>
-                  <span><strong class="text-white font-medium">End-to-End Analytics Pipeline:</strong> Built a full-stack retail analytics solution across Python, PostgreSQL, and Power BI to evaluate 3,900 consumer transactional records and optimize marketing strategy.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-green-400 mt-2 flex-shrink-0"></span>
-                  <span><strong class="text-white font-medium">Data Cleaning & Feature Engineering:</strong> Imputed missing data via category-level medians, standardized schemas to snake_case, and engineered quantitative age groups and purchase frequency features using Pandas.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-green-400 mt-2 flex-shrink-0"></span>
-                  <span><strong class="text-white font-medium">Advanced SQL Querying:</strong> Designed CTEs, subqueries, and ROW_NUMBER() window functions in PostgreSQL to analyze customer loyalty tiers, product rankings, and discount reliance.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-green-400 mt-2 flex-shrink-0"></span>
-                  <span><strong class="text-white font-medium">Interactive Dashboarding:</strong> Created a Power BI executive dashboard with dynamic DAX KPI cards and cross-filtering slicers, identifying a conversion segment of 2,500+ repeat non-subscriber buyers.</span>
-                </li>
+    <section id="projects">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Selected work</div><h2>Featured <span class="gradient">projects.</span></h2><p class="section-intro">A selection of analytics projects covering customer behaviour, advertising performance and e-commerce operations.</p></div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-art"><i class="fa-solid fa-users"></i></div>
+            <div class="project-body">
+              <div class="tags"><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">Power BI</span></div>
+              <h3>Customer Behavior Data Analysis</h3>
+              <p>End-to-end retail analytics across 3,900 consumer transaction records, from data preparation to an executive dashboard.</p>
+              <ul>
+                <li>Cleaned and transformed data with Pandas, including category-level median imputation and feature engineering.</li>
+                <li>Used CTEs, subqueries and ROW_NUMBER() to analyse loyalty tiers, product rankings and discount reliance.</li>
+                <li>Built a Power BI dashboard with DAX KPI cards and interactive slicers; identified a segment of 2,500+ repeat non-subscriber buyers.</li>
               </ul>
+              <a class="project-link" href="https://github.com/OmVanra/customer-shopping-behavior-analysis" target="_blank" rel="noopener noreferrer">View repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
             </div>
-          </div>
-          <div class="p-6 pt-0">
-            <a href="https://github.com/OmVanra/customer-shopping-behavior-analysis" target="_blank" rel="noopener noreferrer" class="btn-primary w-full py-3 rounded-xl text-white font-semibold text-sm flex items-center justify-center gap-2">
-              <i class="fab fa-github text-base"></i>
-              <span>View GitHub Repository</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- PROJECT 2: Meta Ad Performance Dashboard -->
-        <div class="card-hover glass rounded-2xl overflow-hidden flex flex-col justify-between">
-          <div>
-            <div class="project-icon h-40 bg-gradient-to-br from-indigo-600/20 to-cyan-600/20 flex items-center justify-center">
-              <i class="fas fa-bullseye text-5xl text-cyan-400"></i>
-            </div>
-            <div class="p-6">
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 mb-3 inline-block">
-                Power BI • DAX
-              </span>
-              <h3 class="text-white font-bold text-xl mb-4">Meta Ad Performance Dashboard</h3>
-              
-              <ul class="space-y-3 text-xs sm:text-sm text-gray-400 mb-6">
-                <li class="flex items-start gap-2.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 flex-shrink-0"></span>
-                  <span><strong class="text-white font-medium">Campaign Analytics:</strong> Built a Power BI dashboard to track Facebook and Instagram ad performance, covering 123.8K impressions, 14.7K clicks, and $2.5M total budget.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 flex-shrink-0"></span>
-                  <span><strong class="text-white font-medium">Star-Schema Data Model:</strong> Created a star-schema data model in Power BI linking ads, campaigns, users, and events tables, along with a calendar table for time-based analysis.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 flex-shrink-0"></span>
-                  <span><strong class="text-white font-medium">Dynamic DAX Measure Selector:</strong> Used DAX to build a dynamic measure selector, letting users switch between metrics (Impressions, Clicks, Purchases, etc.) across all charts from one dropdown.</span>
-                </li>
+          </article>
+          <article class="project-card">
+            <div class="project-art"><i class="fa-solid fa-bullseye"></i></div>
+            <div class="project-body">
+              <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span></div>
+              <h3>Meta Ad Performance Dashboard</h3>
+              <p>A campaign performance dashboard for Facebook and Instagram advertising data.</p>
+              <ul>
+                <li>Tracked 123.8K impressions, 14.7K clicks and a reported $2.5M total budget.</li>
+                <li>Designed a star-schema model connecting ads, campaigns, users and events, with a calendar table.</li>
+                <li>Created a dynamic DAX measure selector to switch metrics across dashboard visuals.</li>
               </ul>
+              <a class="project-link" href="https://github.com/OmVanra/Meta-Ad-Performance-Dashboard" target="_blank" rel="noopener noreferrer">View repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
             </div>
-          </div>
-          <div class="p-6 pt-0">
-            <a href="https://github.com/OmVanra/Meta-Ad-Performance-Dashboard" target="_blank" rel="noopener noreferrer" class="btn-primary w-full py-3 rounded-xl text-white font-semibold text-sm flex items-center justify-center gap-2">
-              <i class="fab fa-github text-base"></i>
-              <span>View GitHub Repository</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- PROJECT 3: E-Commerce Sales & Delivery Analysis -->
-        <div class="card-hover glass rounded-2xl overflow-hidden flex flex-col justify-between">
-          <div>
-            <div class="project-icon h-40 bg-gradient-to-br from-purple-600/20 to-pink-600/20 flex items-center justify-center">
-              <i class="fas fa-truck-fast text-5xl text-purple-400"></i>
-            </div>
-            <div class="p-6">
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 mb-3 inline-block">
-                SQL (Google BigQuery)
-              </span>
-              <h3 class="text-white font-bold text-xl mb-4">E-Commerce Sales & Delivery Analysis</h3>
-              
-              <ul class="space-y-3 text-xs sm:text-sm text-gray-400 mb-6">
-                <li class="flex items-start gap-2.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-purple-400 mt-2 flex-shrink-0"></span>
-                  <span><strong class="text-white font-medium">Order Trend Analysis:</strong> Analyzed 100K+ e-commerce orders across 8 linked tables (customers, orders, payments, products) using SQL joins and CTEs to find sales trends and customer buying patterns.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-purple-400 mt-2 flex-shrink-0"></span>
-                  <span><strong class="text-white font-medium">Revenue & Regional Growth:</strong> Calculated year-over-year revenue growth, average order value, and freight costs by state to understand which regions drive the most business.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-purple-400 mt-2 flex-shrink-0"></span>
-                  <span><strong class="text-white font-medium">Delivery Logistics:</strong> Compared actual vs. estimated delivery dates to find the fastest and slowest delivery states, helping spot delivery and logistics issues.</span>
-                </li>
+          </article>
+          <article class="project-card">
+            <div class="project-art"><i class="fa-solid fa-truck-fast"></i></div>
+            <div class="project-body">
+              <div class="tags"><span class="tag">SQL</span><span class="tag">Google BigQuery</span></div>
+              <h3>E-Commerce Sales & Delivery Analysis</h3>
+              <p>SQL analysis of 100K+ e-commerce orders across eight connected tables to explore sales and delivery performance.</p>
+              <ul>
+                <li>Used joins and CTEs to analyse sales trends and customer purchasing patterns.</li>
+                <li>Calculated year-over-year revenue growth, average order value and freight costs by state.</li>
+                <li>Compared actual and estimated delivery dates to identify regional logistics patterns.</li>
               </ul>
+              <a class="project-link" href="https://github.com/OmVanra/E-Commerce-Sales---Delivery-Analysis" target="_blank" rel="noopener noreferrer">View repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
             </div>
-          </div>
-          <div class="p-6 pt-0">
-            <a href="https://github.com/OmVanra/E-Commerce-Sales---Delivery-Analysis" target="_blank" rel="noopener noreferrer" class="btn-primary w-full py-3 rounded-xl text-white font-semibold text-sm flex items-center justify-center gap-2">
-              <i class="fab fa-github text-base"></i>
-              <span>View GitHub Repository</span>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section id="contact" class="py-24 bg-dark-800/50">
-    <div class="max-w-6xl mx-auto px-6 fade-in">
-      <p class="text-indigo-400 font-semibold uppercase text-sm mb-2">Contact</p>
-      <h2 class="text-4xl font-bold text-white mb-12">Get In Touch</h2>
-      <div class="grid md:grid-cols-2 gap-12">
-        <form id="contactForm" class="space-y-5">
-          <input type="text" name="name" placeholder="Your Name" required class="input-field w-full px-5 py-3 rounded-xl bg-dark-700 border border-gray-800 outline-none text-white">
-          <input type="email" name="email" placeholder="Your Email" required class="input-field w-full px-5 py-3 rounded-xl bg-dark-700 border border-gray-800 outline-none text-white">
-          <input type="text" name="subject" placeholder="Subject" required class="input-field w-full px-5 py-3 rounded-xl bg-dark-700 border border-gray-800 outline-none text-white">
-          <textarea rows="5" name="message" placeholder="Your Message" required class="input-field w-full px-5 py-3 rounded-xl bg-dark-700 border border-gray-800 outline-none text-white resize-none"></textarea>
-          <button type="submit" id="submitBtn" class="btn-primary w-full py-3 rounded-xl text-white font-semibold flex items-center justify-center gap-2">
-            <span>Send Message</span>
-            <i class="fas fa-paper-plane text-sm"></i>
-          </button>
-          <div id="formStatus" class="hidden"></div>
-        </form>
-        <div class="space-y-4">
-          <a href="mailto:vanraom56@gmail.com" class="contact-link glass rounded-xl p-4 flex items-center gap-4 hover:border-indigo-500/50 transition block group">
-            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 group-hover:bg-indigo-500 group-hover:text-white transition">
-              <i class="fas fa-envelope text-lg"></i>
-            </div>
-            <div>
-              <p class="text-gray-500 text-xs uppercase font-medium">Email</p>
-              <p class="text-white font-medium group-hover:text-indigo-300 transition">vanraom56@gmail.com</p>
-            </div>
-          </a>
-          <a href="https://www.linkedin.com/in/om-vanra-033b14291/" target="_blank" rel="noopener noreferrer" class="contact-link glass rounded-xl p-4 flex items-center gap-4 hover:border-indigo-500/50 transition block group">
-            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 group-hover:bg-indigo-500 group-hover:text-white transition">
-              <i class="fab fa-linkedin-in text-lg"></i>
-            </div>
-            <div>
-              <p class="text-gray-500 text-xs uppercase font-medium">LinkedIn</p>
-              <p class="text-white font-medium group-hover:text-indigo-300 transition">linkedin.com/in/om-vanra-033b14291</p>
-            </div>
-          </a>
-          <a href="https://github.com/OmVanra" target="_blank" rel="noopener noreferrer" class="contact-link glass rounded-xl p-4 flex items-center gap-4 hover:border-indigo-500/50 transition block group">
-            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 group-hover:bg-indigo-500 group-hover:text-white transition">
-              <i class="fab fa-github text-lg"></i>
-            </div>
-            <div>
-              <p class="text-gray-500 text-xs uppercase font-medium">GitHub</p>
-              <p class="text-white font-medium group-hover:text-indigo-300 transition">github.com/OmVanra</p>
-            </div>
-          </a>
-          <div class="glass rounded-xl p-4 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400">
-              <i class="fas fa-map-marker-alt text-lg"></i>
-            </div>
-            <div>
-              <p class="text-gray-500 text-xs uppercase font-medium">Location</p>
-              <p class="text-white font-medium">Ahmedabad, Gujarat</p>
-            </div>
-          </div>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="py-8 border-t border-gray-800">
-    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
-      <p>© 2026 <span class="gradient-text font-semibold">Om Vanra</span> | Data Analyst Portfolio</p>
-      <div class="flex gap-5 text-lg">
-        <a href="https://github.com/OmVanra" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="hover:text-white transition"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/om-vanra-033b14291/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
-        <a href="mailto:vanraom56@gmail.com" aria-label="Email" class="hover:text-white transition"><i class="fas fa-envelope"></i></a>
+    <section class="skills-section" id="credentials">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Learning & education</div><h2>Credentials.</h2></div>
+        <div class="credentials">
+          <article class="credential-card"><div class="credential-icon"><i class="fa-solid fa-certificate"></i></div><div><h3>IBM Exploratory Data Analytics Certificate</h3><p>Coursera · 2025 · Completed 8 practical case studies involving SQL, data cleaning, dashboards and presentations.</p></div></article>
+          <article class="credential-card"><div class="credential-icon"><i class="fa-solid fa-certificate"></i></div><div><h3>Google Foundations: Data, Data, Everywhere</h3><p>Coursera · 2025 · Covered analytical thinking and its application through real-world examples.</p></div></article>
+          <article class="credential-card"><div class="credential-icon"><i class="fa-solid fa-graduation-cap"></i></div><div><h3>LJ University, Ahmedabad</h3><p>B.E. Computer Engineering and Applications · Expected 2027 · Current SPI: 7.56.</p></div></article>
+        </div>
       </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div><div class="eyebrow">Let's connect</div><h2>Have a role or project<br>in mind?</h2><p>I'd be happy to connect and discuss data analytics opportunities.</p></div>
+          <a class="btn btn-primary" href="mailto:vanraom56@gmail.com?subject=Portfolio%20Enquiry"><i class="fa-regular fa-envelope"></i> Email Om</a>
+        </div>
+        <div class="socials">
+          <a href="mailto:vanraom56@gmail.com">vanraom56@gmail.com</a>
+          <a href="https://www.linkedin.com/in/om-vanra-033b14291/" target="_blank" rel="noopener noreferrer">LinkedIn <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <a href="https://github.com/OmVanra" target="_blank" rel="noopener noreferrer">GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Om Vanra. Built with care.</span>
+      <div class="footer-links"><a href="#home">Back to top ↑</a><a href="OM_VANRA_RESUME.pdf" download>Resume</a></div>
     </div>
   </footer>
-
-  <!-- ============ JAVASCRIPT ============ -->
   <script>
-    const navbar = document.getElementById("navbar");
-    window.addEventListener("scroll", () => {
-      navbar.classList.toggle("glass", window.scrollY > 50);
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
     });
-
-    // Desktop cursor, card glow, and magnetic controls.
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    document.querySelectorAll(".card-hover, .skill-chip, #contact .glass").forEach((element) => {
-      element.classList.add("interactive-glow");
-      element.addEventListener("pointermove", (event) => {
-        const bounds = element.getBoundingClientRect();
-        element.style.setProperty("--pointer-x", `${event.clientX - bounds.left}px`);
-        element.style.setProperty("--pointer-y", `${event.clientY - bounds.top}px`);
-      });
-    });
-
-    if (!reduceMotion.matches) {
-      const cursorDot = document.querySelector(".cursor-dot");
-      const cursorRing = document.querySelector(".cursor-ring");
-      let ringX = 0;
-      let ringY = 0;
-      let targetX = 0;
-      let targetY = 0;
-      let pointerActive = false;
-
-      const moveRing = () => {
-        if (pointerActive) {
-          ringX += (targetX - ringX) * 0.16;
-          ringY += (targetY - ringY) * 0.16;
-          cursorRing.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
-        }
-        requestAnimationFrame(moveRing);
-      };
-      moveRing();
-
-      const updateCustomCursor = (event) => {
-        if (event.pointerType && event.pointerType !== "mouse" && event.pointerType !== "pen") return;
-        targetX = event.clientX;
-        targetY = event.clientY;
-        if (!pointerActive) {
-          ringX = targetX;
-          ringY = targetY;
-          pointerActive = true;
-          document.body.classList.add("cursor-ready");
-        }
-        cursorDot.style.transform = `translate(${targetX}px, ${targetY}px) translate(-50%, -50%)`;
-        const interactive = event.target instanceof Element && event.target.closest("a, button, input, textarea, .interactive-glow");
-        document.body.classList.toggle("cursor-hover", Boolean(interactive));
-      };
-
-      // `pointerover` fires as soon as the mouse comes back from the browser UI,
-      // so the cursor never has to wait for an additional mouse movement.
-      window.addEventListener("pointermove", updateCustomCursor);
-      document.addEventListener("pointerover", updateCustomCursor);
-
-      window.addEventListener("blur", () => document.body.classList.remove("cursor-ready", "cursor-hover"));
-      const restoreCustomCursor = () => {
-        if (!pointerActive || document.hidden) return;
-        ringX = targetX;
-        ringY = targetY;
-        cursorDot.style.transform = `translate(${targetX}px, ${targetY}px) translate(-50%, -50%)`;
-        cursorRing.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
-        document.body.classList.add("cursor-ready");
-      };
-      window.addEventListener("focus", restoreCustomCursor);
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) restoreCustomCursor();
-      });
-
-      document.querySelectorAll(".btn-primary, #navbar .glass").forEach((element) => {
-        element.classList.add("magnetic");
-        element.addEventListener("pointermove", (event) => {
-          if (event.pointerType && event.pointerType !== "mouse" && event.pointerType !== "pen") return;
-          const bounds = element.getBoundingClientRect();
-          const x = (event.clientX - bounds.left - bounds.width / 2) * 0.12;
-          const y = (event.clientY - bounds.top - bounds.height / 2) * 0.12;
-          element.style.transform = `translate(${x}px, ${y}px)`;
-        });
-        element.addEventListener("pointerleave", () => { element.style.transform = ""; });
-      });
-    }
-
-    const menuBtn = document.getElementById("menuBtn");
-    const mobileMenu = document.getElementById("mobileMenu");
-    menuBtn.addEventListener("click", () => {
-      mobileMenu.classList.toggle("hidden");
-      const isOpen = !mobileMenu.classList.contains("hidden");
-      menuBtn.innerHTML = isOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
-    });
-
-    document.querySelectorAll("#mobileMenu a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileMenu.classList.add("hidden");
-        menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
-      });
-    });
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-
-    document.querySelectorAll(".fade-in").forEach((el) => {
-      observer.observe(el);
-    });
-
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    }));
     const themeToggle = document.getElementById("themeToggle");
-    const themeToggleMobile = document.getElementById("themeToggleMobile");
-
-    function toggleTheme() {
-      document.body.classList.toggle("light-mode");
-      const isLight = document.body.classList.contains("light-mode");
-      const icon = isLight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-      themeToggle.innerHTML = icon;
-      themeToggleMobile.innerHTML = icon;
-    }
-
-    themeToggle.addEventListener("click", toggleTheme);
-    themeToggleMobile.addEventListener("click", toggleTheme);
-
-    // Form Submission Handler
-    const contactForm = document.getElementById("contactForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const formStatus = document.getElementById("formStatus");
-
-    if (contactForm) {
-      contactForm.addEventListener("submit", async function(e) {
-        e.preventDefault();
-
-        const name = this.elements["name"].value.trim();
-        const email = this.elements["email"].value.trim();
-        const subject = this.elements["subject"].value.trim();
-        const message = this.elements["message"].value.trim();
-
-        const originalBtnContent = submitBtn.innerHTML;
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i><span>Sending...</span>';
-
-        const mailtoSubject = encodeURIComponent(subject ? `${subject} - from ${name}` : `Portfolio Inquiry from ${name}`);
-        const mailtoBody = encodeURIComponent(`Hi Om,\n\n${message}\n\n---\nSender: ${name}\nEmail: ${email}`);
-        const mailtoUrl = `mailto:vanraom56@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
-
-        // When opened directly as a local file (file:///), FormSubmit rejects file:// protocol.
-        // Seamlessly open user's default email app prefilled with all details.
-        if (window.location.protocol === "file:") {
-          window.location.href = mailtoUrl;
-
-          formStatus.className = "p-4 rounded-xl text-sm glass border border-green-500/40 text-green-300 flex items-start gap-3 mt-4";
-          formStatus.innerHTML = `
-            <i class="fas fa-check-circle text-lg text-green-400 mt-0.5"></i>
-            <div>
-              <p class="font-semibold text-white">Opening Email App...</p>
-              <p class="text-xs text-gray-300 mt-1">Pre-filled your message for <span class="text-indigo-300 font-medium">vanraom56@gmail.com</span>. You can also send directly from your email app.</p>
-            </div>
-          `;
-          formStatus.classList.remove("hidden");
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalBtnContent;
-          contactForm.reset();
-          return;
-        }
-
-        // When hosted on a web server (GitHub Pages, Netlify, Vercel, localhost)
-        try {
-          const response = await fetch("https://formsubmit.co/ajax/vanraom56@gmail.com", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Accept": "application/json"
-            },
-            body: JSON.stringify({
-              name: name,
-              email: email,
-              _subject: subject ? `Portfolio: ${subject}` : `New message from ${name}`,
-              message: message
-            })
-          });
-
-          if (response.ok) {
-            formStatus.className = "p-4 rounded-xl text-sm glass border border-green-500/40 text-green-300 flex items-start gap-3 mt-4";
-            formStatus.innerHTML = `
-              <i class="fas fa-check-circle text-lg text-green-400 mt-0.5"></i>
-              <div>
-                <p class="font-semibold text-white">Message Sent Successfully!</p>
-                <p class="text-xs text-gray-300 mt-1">Thank you for reaching out, ${name}. I will get back to you soon!</p>
-              </div>
-            `;
-            formStatus.classList.remove("hidden");
-            contactForm.reset();
-          } else {
-            throw new Error("Submission failed");
-          }
-        } catch (err) {
-          window.location.href = mailtoUrl;
-          formStatus.className = "p-4 rounded-xl text-sm glass border border-indigo-500/40 text-indigo-200 flex items-start gap-3 mt-4";
-          formStatus.innerHTML = `
-            <i class="fas fa-envelope text-lg text-indigo-400 mt-0.5"></i>
-            <div>
-              <p class="font-semibold text-white">Opening Email Draft...</p>
-              <p class="text-xs text-gray-300 mt-1">Direct draft opened in your mail app for <a href="mailto:vanraom56@gmail.com" class="text-indigo-400 underline font-medium">vanraom56@gmail.com</a>.</p>
-            </div>
-          `;
-          formStatus.classList.remove("hidden");
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalBtnContent;
-        }
-      });
-    }
+    themeToggle.addEventListener("click", () => {
+      const light = document.body.classList.toggle("light");
+      themeToggle.innerHTML = light ? '<i class="fa-regular fa-moon"></i>' : '<i class="fa-regular fa-sun"></i>';
+      themeToggle.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
