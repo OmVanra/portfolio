@@ -38,6 +38,28 @@ button[aria-pressed=true],.switch button:hover,.filter button:hover{color:var(--
 .project-visual>div{z-index:1}
 @media(max-width:850px){.hero-grid{grid-template-columns:1fr}.stage{height:340px}.hero{padding:44px 0 22px}.filter button{padding:8px 11px}h1{font-size:clamp(48px,13vw,80px)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.hero{position:relative;background:radial-gradient(480px circle at var(--mx,75%) var(--my,48%),#1acda91c,transparent),radial-gradient(ellipse at 78% 50%,#14bead10,transparent 55%)}
+canvas{cursor:crosshair}
+.hint{position:absolute;bottom:-10px;width:100%;text-align:center;color:var(--muted);font-size:13px;pointer-events:none}
+#progress{position:fixed;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#00b992,#52d1ff);transform-origin:left;transform:scaleX(0);z-index:999;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+.waiting{opacity:0;translate:0 36px}
+body main .entering{transition:opacity .6s ease var(--delay),translate .75s cubic-bezier(.18,.75,.22,1) var(--delay),transform .15s}
+.hero-grid>div:first-child>*{animation:arrive .68s cubic-bezier(.2,.8,.3,1) backwards}
+.hero-grid>div:first-child>*:nth-child(2){animation-delay:70ms}
+.hero-grid>div:first-child>*:nth-child(n+3){animation-delay:145ms}
+.hero-grid>div:first-child>*:nth-child(n+5){animation-delay:230ms}
+@keyframes arrive{from{opacity:0;translate:0 24px}}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+:is(.project,.skill,.credential,.profile){position:relative;transition:transform .4s,border-color .25s}
+:is(.project,.skill,.credential,.profile):hover{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px);transition:transform .1s ease-out;border-color:var(--accent)}
+:is(.project,.skill,.credential,.profile)::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(205px circle at var(--mx) var(--my),#30eeca22,transparent);opacity:0;transition:opacity .25s}
+:is(.project,.skill,.credential,.profile):hover::after{opacity:1}
+.button,.switch button,.filter button{transition:translate .18s,background .2s}
+}
+@media(pointer:coarse),(prefers-reduced-motion:reduce){.hint{display:none}}
 </style>
 </head>
 <body>
@@ -50,7 +72,7 @@ button[aria-pressed=true],.switch button:hover,.filter button:hover{color:var(--
 <main id="main">
 <section class="hero" id="home"><div class="wrap hero-grid">
 <div><div class="availability"><span class="status"></span>Open to Data Analyst opportunities</div><h1>Om <span>Vanra</span>.</h1><div class="role">Data Analyst &amp; BI Enthusiast</div><p class="hero-copy">I use SQL, Python and Power BI to find out why customers return, which ads earn clicks and where deliveries fall behind.</p><div class="hero-buttons"><a class="button primary" href="#projects">Explore my projects</a><a class="button secondary" href="https://omvanra.vercel.app/OM_VANRA_RESUME.pdf" target="_blank" rel="noopener">View resume</a></div><div class="links"><a href="https://github.com/OmVanra" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/om-vanra-033b14291/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:vanraom56@gmail.com">Email</a></div></div>
-<aside class="stage"><canvas aria-hidden="true"></canvas><div class="switch"><button>Retail</button><button>Ads</button><button>Orders</button></div><a id="metric" href="#retail" aria-live="polite"></a><button id="pause" aria-label="Pause animation">Ⅱ</button></aside>
+<aside class="stage"><canvas aria-hidden="true"></canvas><span class="hint">Move to bend the wave · Click for ripples</span><div class="switch"><button>Retail</button><button>Ads</button><button>Orders</button></div><a id="metric" href="#retail" aria-live="polite"></a><button id="pause" aria-label="Pause animation">Ⅱ</button></aside>
 </div></section>
 <div class="quickbar"><div class="wrap"><p>Core technologies</p><div class="tools"><span class="tool"><b>SQL</b> SQL</span><span class="tool"><b>Py</b> Python</span><span class="tool"><b>BI</b> Power BI</span><span class="tool"><b>X</b> Excel</span></div></div></div>
 <section class="content" id="projects"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Selected work</p><h2 class="section-title">Analytics in practice.</h2></div><div class="filter"><button>All</button><button>SQL</button><button>Python</button><button>Power BI</button></div></div><div class="projects">
@@ -82,7 +104,15 @@ filters[0].click()
 metric.onclick=()=>{filters[0].click();cards[k].querySelector('details').open=true}
 const cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),pause=document.querySelector('#pause')
 let k=0,t=0,x=0,y=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=0
+let px=-2,py=-2,force=0,inside=false,rings=[]
+function point(e){px=e.offsetX/cv.clientWidth;py=e.offsetY/cv.clientHeight;inside=true}
+cv.onpointerleave=()=>inside=false
+cv.onpointerdown=e=>{if(!playing)return;point(e);rings.push({x:px,y:py,start:performance.now()});rings=rings.slice(-3)}
 function draw(){
+const now=performance.now()
+rings=rings.filter(p=>now-p.start<1100)
+force+=((inside?1:0)-force)*.2
+
 const w=cv.width,h=cv.height,light=document.documentElement.dataset.theme==='light'
 ctx.clearRect(0,0,w,h)
 for(let j=0;j<55;j++){
@@ -94,12 +124,19 @@ let u=i/124,a=u*7+t+v*3+x,b=Math.sin(a)*.14+Math.cos(u*11-v*3+t)*.07
 if(k===1)b=.19*Math.sin(a*1.7)*Math.cos(v*4+t)
 if(k===2)b=.21*Math.cos(a-v*6)+.045*Math.sin(18*u+t)
 let r=1.3+v*2
-ctx.fillRect(u*w,h*(.47+(v-.5)*.34+b+y*(u-.5)),r,r)
+let X=u*w,Y=h*(.47+(v-.5)*.34+b+y*(u-.5)),dx=X-px*w,dy=Y-py*h
+let pull=force*Math.exp(-(dx*dx+dy*dy)/59000)
+X-=dx*pull*.55;Y-=dy*pull*.75+pull*48
+for(const p of rings){
+const age=(now-p.start)/1100,d=Math.sqrt((X-p.x*w)**2+(Y-p.y*h)**2)-age*950
+Y+=Math.cos(d*.034)*Math.exp(-d*d/11000)*85*(1-age)
+}
+ctx.fillRect(X,Y,r+pull*4,r+pull*4)
 }}}
 function resize(){cv.width=cv.clientWidth*2;cv.height=cv.clientHeight*2;draw()}
 new ResizeObserver(resize).observe(cv)
-cv.onpointermove=e=>{x=e.offsetX/cv.clientWidth-.5;y=(e.offsetY/cv.clientHeight-.5)*.42;if(!playing)draw()}
-function frame(time){if(playing&&time-last>40&&cv.getBoundingClientRect().bottom>0){last=time;t+=.017;draw()}requestAnimationFrame(frame)}
+cv.onpointermove=e=>{if(playing)point(e)}
+function frame(time){if(playing&&time-last>25&&cv.getBoundingClientRect().bottom>0){last=time;x+=((inside?px-.5:0)-x)*.1;y+=((inside?(py-.5)*.42:0)-y)*.1;t+=.015;draw()}requestAnimationFrame(frame)}
 function state(){pause.textContent=playing?'Ⅱ':'▷';pause.setAttribute('aria-label',playing?'Pause animation':'Play animation')}
 pause.onclick=()=>{playing=!playing;state()};state();requestAnimationFrame(frame)
 theme.addEventListener('click',draw)
@@ -109,5 +146,41 @@ cards.forEach((c,i)=>{
 let lines=''
 for(let j=0;j<15;j++)lines+='<ellipse cx="90" cy="60" rx="'+(18+j*4)+'" ry="'+(9+j*2.7)+'" transform="rotate('+(j*(i+1)*5)+' 90 60)"/>'
 c.querySelector('.project-visual').insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 180 120" fill="none" stroke="'+['#61ffd1','#67beff','#c99bff'][i]+'">'+lines+'</svg>')
+})
+
+const bar=document.createElement('div')
+bar.id='progress';document.body.append(bar)
+function progress(){bar.style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')'}
+window.addEventListener('scroll',progress,{passive:true});new ResizeObserver(progress).observe(document.body)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+if(!reduced.matches&&'IntersectionObserver' in window){
+function show(el){
+el.classList.add('entering')
+el.classList.remove('waiting')
+setTimeout(()=>el.classList.remove('entering'),1050)
+}
+const observer=new IntersectionObserver(entries=>{
+let n=0
+for(const entry of entries)if(entry.isIntersecting){
+const el=entry.target
+el.style.setProperty('--delay',Math.min(n++,3)*80+'ms')
+show(el);observer.unobserve(el)
+}},{rootMargin:'0px 0px -4% 0px'})
+document.querySelectorAll('.section-head,.project,.about-copy,.profile,.skill,.credential,.contact-panel').forEach(el=>{
+el.classList.add('waiting');observer.observe(el)
+})
+document.addEventListener('focusin',e=>e.target.closest('.waiting')?.classList.remove('waiting'))
+}
+const fine=matchMedia('(hover:hover) and (pointer:fine)')
+document.querySelectorAll('.hero,.project,.skill,.credential,.profile,.button,.filter button,.switch button').forEach(el=>{
+const magnet=el.matches('.button,button')
+el.addEventListener('pointermove',e=>{
+if(reduced.matches||!fine.matches)return
+const rect=el.getBoundingClientRect(),a=e.clientX-rect.left,b=e.clientY-rect.top,dx=a/rect.width-.5,dy=b/rect.height-.5
+if(magnet){el.style.translate=dx*12+'px '+dy*9+'px';return}
+el.style.setProperty('--mx',a+'px');el.style.setProperty('--my',b+'px')
+el.style.setProperty('--rx',-dy*8+'deg');el.style.setProperty('--ry',dx*10+'deg')
+})
+el.addEventListener('pointerleave',()=>{el.style.translate='';for(const prop of ['--mx','--my','--rx','--ry'])el.style.removeProperty(prop)})
 })
 </script></body></html>
